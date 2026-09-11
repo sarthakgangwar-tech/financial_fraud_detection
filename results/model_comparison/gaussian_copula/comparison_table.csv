@@ -1,0 +1,4 @@
+,CV F1 (train),Test Accuracy,Test Precision,Test Recall,Test F1,Test ROC-AUC,Features Used
+Random Forest,0.6474,0.7609,0.8,0.6957,0.7442,0.7732,30.0
+Linear SVM,0.7066,0.5652,0.5714,0.5217,0.5455,0.656,40.0
+Decision Tree,0.5699,0.6304,0.6875,0.4783,0.5641,0.5879,10.0

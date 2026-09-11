@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+*.egg-info/
+
+# Confidential source data - never commit the actual files, only the
+# folder structure (kept via .gitkeep). See data/README.md.
+data/**/*.csv
+!data/**/.gitkeep

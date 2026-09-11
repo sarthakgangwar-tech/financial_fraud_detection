@@ -1,0 +1,80 @@
+=================================================================
+  FRAUD DETECTION — Random Forest | SVM (Linear) | Decision Tree
+  Dataset: synthetic_bn_fraud_N500_with_headers_row2_removed.csv
+=================================================================
+
+✅ Step 1: Dataset loaded — shape (46, 41)
+   Features (40): ['GPNS_Y1', 'NPTA_Y1', 'NPFA_Y1', 'NPE_Y1', 'LTDA_Y1', 'TDTA_Y1', 'CATA_Y1', 'IATA_Y1', 'GPNS_Y2', 'NPTA_Y2', 'NPFA_Y2', 'NPE_Y2', 'LTDA_Y2', 'TDTA_Y2', 'CATA_Y2', 'IATA_Y2', 'GPNS_Y3', 'NPTA_Y3', 'NPFA_Y3', 'NPE_Y3', 'LTDA_Y3', 'TDTA_Y3', 'CATA_Y3', 'IATA_Y3', 'GPNS_Y4', 'NPTA_Y4', 'NPFA_Y4', 'NPE_Y4', 'LTDA_Y4', 'TDTA_Y4', 'CATA_Y4', 'IATA_Y4', 'GPNS_Y5', 'NPTA_Y5', 'NPFA_Y5', 'NPE_Y5', 'LTDA_Y5', 'TDTA_Y5', 'CATA_Y5', 'IATA_Y5']
+   Fraud (y=1): 23  |  Legit (y=0): 23
+   Missing values: 0
+
+✅ Step 2: Train-Test Split (80% / 20%)
+   X_train: (36, 40)  |  X_test: (10, 40)
+
+✅ Step 3: Features scaled (mean=0, std=1)
+
+=================================================================
+  MODEL 1: RANDOM FOREST
+=================================================================
+              precision    recall  f1-score   support
+
+   Legit (0)       0.62      1.00      0.77         5
+   Fraud (1)       1.00      0.40      0.57         5
+
+    accuracy                           0.70        10
+   macro avg       0.81      0.70      0.67        10
+weighted avg       0.81      0.70      0.67        10
+
+ROC-AUC: 0.6800
+
+=================================================================
+  MODEL 2: SVM (Linear Kernel)
+=================================================================
+              precision    recall  f1-score   support
+
+   Legit (0)       0.57      0.80      0.67         5
+   Fraud (1)       0.67      0.40      0.50         5
+
+    accuracy                           0.60        10
+   macro avg       0.62      0.60      0.58        10
+weighted avg       0.62      0.60      0.58        10
+
+ROC-AUC: 0.4800
+
+=================================================================
+  MODEL 3: DECISION TREE
+=================================================================
+              precision    recall  f1-score   support
+
+   Legit (0)       0.50      0.80      0.62         5
+   Fraud (1)       0.50      0.20      0.29         5
+
+    accuracy                           0.50        10
+   macro avg       0.50      0.50      0.45        10
+weighted avg       0.50      0.50      0.45        10
+
+ROC-AUC: 0.6000
+
+=================================================================
+  MODEL COMPARISON
+=================================================================
+
+        Model  Accuracy  Precision (Fraud)  Recall (Fraud)  F1 (Fraud)  ROC-AUC
+Random Forest       0.7             1.0000             0.4      0.5714     0.68
+ SVM (Linear)       0.6             0.6667             0.4      0.5000     0.48
+Decision Tree       0.5             0.5000             0.2      0.2857     0.60
+
+🏆 Best model by Accuracy: Random Forest
+
+📊 Saved: model_comparison_dashboard.png
+📊 Saved: feature_importance.png
+
+=================================================================
+  🎉 DONE
+=================================================================
+        Model  Accuracy  Precision (Fraud)  Recall (Fraud)  F1 (Fraud)  ROC-AUC
+Random Forest       0.7             1.0000             0.4      0.5714     0.68
+ SVM (Linear)       0.6             0.6667             0.4      0.5000     0.48
+Decision Tree       0.5             0.5000             0.2      0.2857     0.60
+
+🏆 Best Model: Random Forest

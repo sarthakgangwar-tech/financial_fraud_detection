@@ -1,0 +1,150 @@
+================================================================================
+DATA OVERVIEW
+================================================================================
+Training set : 500 rows x 41 cols  (synthetic_bn_fraud_N500_rearranged_with_headers_row2_removed.csv)
+Test set     : 46 rows x 41 cols  (data_filefinal_with_headers_row2_removed.csv)
+
+Training class balance:
+y
+0    269
+1    231
+Name: count, dtype: int64
+
+Test class balance:
+y
+1    23
+0    23
+Name: count, dtype: int64
+
+Number of features: 40
+
+================================================================================
+HYPERPARAMETER TUNING (GridSearchCV, 5-fold Stratified CV on TRAIN set)
+================================================================================
+
+--- Random Forest ---
+Best CV F1-score : 0.4805
+Best params      : {'select__k': 10, 'clf__n_estimators': 200, 'clf__min_samples_split': 5, 'clf__min_samples_leaf': 1, 'clf__max_depth': None}
+
+Test set performance:
+  Accuracy  : 0.7174
+  Precision : 0.8571
+  Recall    : 0.5217
+  F1-score  : 0.6486
+  ROC-AUC   : 0.8336
+
+  Confusion Matrix:
+[[21  2]
+ [11 12]]
+
+  Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.66      0.91      0.76        23
+           1       0.86      0.52      0.65        23
+
+    accuracy                           0.72        46
+   macro avg       0.76      0.72      0.71        46
+weighted avg       0.76      0.72      0.71        46
+
+
+--- Linear SVM ---
+Best CV F1-score : 0.4290
+Best params      : {'clf__C': 0.1, 'clf__loss': 'squared_hinge', 'select__k': 10}
+
+Test set performance:
+  Accuracy  : 0.5870
+  Precision : 1.0000
+  Recall    : 0.1739
+  F1-score  : 0.2963
+  ROC-AUC   : 0.5671
+
+  Confusion Matrix:
+[[23  0]
+ [19  4]]
+
+  Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.55      1.00      0.71        23
+           1       1.00      0.17      0.30        23
+
+    accuracy                           0.59        46
+   macro avg       0.77      0.59      0.50        46
+weighted avg       0.77      0.59      0.50        46
+
+
+--- Decision Tree ---
+Best CV F1-score : 0.4893
+Best params      : {'select__k': 10, 'clf__min_samples_split': 2, 'clf__min_samples_leaf': 1, 'clf__max_depth': None, 'clf__criterion': 'entropy'}
+
+Test set performance:
+  Accuracy  : 0.4783
+  Precision : 0.4783
+  Recall    : 0.4783
+  F1-score  : 0.4783
+  ROC-AUC   : 0.4783
+
+  Confusion Matrix:
+[[11 12]
+ [12 11]]
+
+  Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.48      0.48      0.48        23
+           1       0.48      0.48      0.48        23
+
+    accuracy                           0.48        46
+   macro avg       0.48      0.48      0.48        46
+weighted avg       0.48      0.48      0.48        46
+
+
+================================================================================
+FEATURE IMPORTANCE / SELECTION SUMMARY
+================================================================================
+
+Top 15 features by ANOVA F-score:
+Feature  F_score  p_value
+TDTA_Y3 5.098697 0.024376
+NPTA_Y5 4.626493 0.031962
+NPFA_Y3 3.493119 0.062211
+TDTA_Y4 3.262063 0.071503
+IATA_Y1 2.645179 0.104497
+NPTA_Y1 2.021815 0.155680
+ NPE_Y2 1.804071 0.179833
+CATA_Y5 1.740468 0.187686
+GPNS_Y5 1.499746 0.221289
+CATA_Y2 1.053116 0.305289
+ NPE_Y5 0.959897 0.327688
+NPFA_Y2 0.902989 0.342442
+IATA_Y5 0.859761 0.354255
+TDTA_Y5 0.806637 0.369550
+NPFA_Y5 0.798655 0.371927
+
+Random Forest selected 10 features. Top 15 by importance:
+Feature  Importance
+NPFA_Y3    0.124290
+TDTA_Y3    0.107498
+NPTA_Y5    0.105448
+GPNS_Y5    0.101692
+ NPE_Y2    0.096360
+TDTA_Y4    0.096257
+IATA_Y1    0.095542
+CATA_Y5    0.094038
+NPTA_Y1    0.092162
+CATA_Y2    0.086713
+Random Forest: selected k = 10 features
+Linear SVM: selected k = 10 features
+Decision Tree: selected k = 10 features
+
+================================================================================
+FINAL MODEL COMPARISON TABLE
+================================================================================
+               CV F1 (train)  Test Accuracy  Test Precision  Test Recall  Test F1  Test ROC-AUC  Features Used
+Random Forest         0.4805         0.7174          0.8571       0.5217   0.6486        0.8336           10.0
+Linear SVM            0.4290         0.5870          1.0000       0.1739   0.2963        0.5671           10.0
+Decision Tree         0.4893         0.4783          0.4783       0.4783   0.4783        0.4783           10.0
+
+>>> BEST MODEL: Random Forest <<<
+    Test F1 = 0.6486, Test ROC-AUC = 0.8336, Test Accuracy = 0.7174
